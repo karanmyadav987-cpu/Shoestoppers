@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #00d4ff;
+        }
+
+        .cart {
+            font-size: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card h2 {
+            padding: 10px;
+        }
+
+        .price {
+            color: red;
+            font-size: 22px;
+            padding: 0 10px;
+        }
+
+        .card button {
+            width: 90%;
+            margin: 10px;
+            padding: 10px;
+            border: none;
+            background: #00b894;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .card button:hover {
+            background: #019875;
+        }
+
+        .order {
+            background: white;
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .order h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .order button {
+            width: 100%;
+            padding: 12px;
+            background: #0984e3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .order button:hover {
+            background: #0652DD;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>👟 Shoe Store</h1>
+        <div class="cart">
+            🛒 Cart: <span id="cart">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="">
+            <h2>Nike Air Max</h2>
+            <p class="price">₹4,999</p>
+            <button onclick="addCart('Nike Air Max')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600" alt="">
+            <h2>Adidas Runner</h2>
+            <p class="price">₹3,999</p>
+            <button onclick="addCart('Adidas Runner')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600" alt="">
+            <h2>Puma Sports</h2>
+            <p class="price">₹2,999</p>
+            <button onclick="addCart('Puma Sports')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600" alt="">
+            <h2>Reebok Classic</h2>
+            <p class="price">₹3,499</p>
+            <button onclick="addCart('Reebok Classic')">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <div class="order">
+
+        <h2>Place Your Order</h2>
+
+        <form onsubmit="placeOrder(event)">
+
+            <input type="text" id="name" placeholder="Full Name" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="text" id="address" placeholder="Address" required>
+
+            <select id="shoe">
+                <option>Nike Air Max</option>
+                <option>Adidas Runner</option>
+                <option>Puma Sports</option>
+                <option>Reebok Classic</option>
+            </select>
+
+            <input type="number" id="qty" placeholder="Quantity" min="1" required>
+
+            <button type="submit">Order Now</button>
+
+        </form>
+
+    </div>
+
+    <footer>
+        © 2026 Shoe Store | Designed with HTML CSS & JavaScript
+    </footer>
+
+    <script>
+
+        let count = 0;
+
+        function addCart(item) {
+            count++;
+            document.getElementById("cart").innerHTML = count;
+            alert(item + " added to cart.");
+        }
+
+        function placeOrder(e) {
+
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let shoe = document.getElementById("shoe").value;
+            let qty = document.getElementById("qty").value;
+
+            alert(
+                "✅ Order Successful!\n\n" +
+                "Customer: " + name +
+                "\nProduct: " + shoe +
+                "\nQuantity: " + qty +
+                "\n\nThank you for shopping!"
+            );
+
+            document.querySelector("form").reset();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
